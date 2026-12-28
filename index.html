@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OVERDRIVE: Maynila 2097</title>
+<meta name="description" content="Libreng Pinoy action game sa browser. Iligtas ang Neo-Quiapo mula sa mga aswang.">
+<link rel="icon" href="src/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="OVERDRIVE: Maynila 2097"><meta property="og:description" content="Libreng Pinoy action game sa browser. Labanan ang mga aswang at ang manananggal, kasama si Bernardo Carpio."><meta property="og:url" content="https://geraldfranz.github.io/overdrive-maynila-2097/"><meta property="og:image" content="https://geraldfranz.github.io/overdrive-maynila-2097/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="src/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<script>const Q=new URLSearchParams(location.search);window.post=()=>0;const oops=m=>{post('err-game',m);const e=document.getElementById('load');if(e&&!e.hidden)e.querySelector('p').textContent='Hindi ma-load ang laro. I-refresh ang page.';console.error(m);};addEventListener('error',e=>oops(e.message+' '+e.filename+':'+e.lineno));addEventListener('unhandledrejection',e=>{const m=String(e.reason?.stack||e.reason);if(!/pointer lock|exited the lock/i.test(m))oops(m);});</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="mission"><small>MISYON</small><b id="mtext"></b></div><div id="wave"></div><canvas id="map" width="230" height="230"></canvas>
+  <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hm"></div><div id="nums"></div><div id="combo"><b></b><span></span></div>
+  <div id="hp"><small>ANINO</small><div class="bar"><i id="hpi"></i></div><b id="hpn">100</b><em id="hh">+ GUMAGALING</em></div>
+  <div id="keys"><div id="kshift"><small>SHIFT</small>DASH<i></i></div><div id="ke"><small>E</small>ARNIS<i></i></div><div id="kf"><small>F</small>ASIN<i></i></div><div id="kq"><small>Q</small>OVERDRIVE<i></i></div></div>
+  <div id="ammo"><div id="wp"><i id="w1">1 KIDLAT-7</i><i id="w2">2 ARNIS</i></div><b id="am">30</b><span id="ar">/ ∞</span></div>
+  <div id="hint"></div>
+</div>
+<div id="banner"><b></b><span></span></div>
+<div id="sub" hidden><b></b><span></span></div><div id="skip">ENTER para laktawan</div>
+<div id="menu" class="scr" hidden><div class="logo"><small>PROJECT:</small><h1 data-t="OVERDRIVE">OVERDRIVE</h1><h2>MAYNILA 2097 <em>ᜋᜌ᜔ᜈᜒᜎ</em></h2></div>
+  <p class="lead">Kinain ng Overdrive Core ang lungsod. May naiwan pang isang anino sa Quiapo.</p><button id="go">SIMULAN</button>
+  <dl><dt>W A S D</dt><dd>Galaw</dd><dt>MOUSE</dt><dd>Tutok at atake</dd><dt>RIGHT CLICK</dt><dd>Zoom</dd><dt>1 / 2 / SCROLL</dt><dd>Palit ng armas</dd><dt>E</dt><dd>Mabilis na arnis</dd><dt>SHIFT</dt><dd>Dash (walang limit)</dd><dt>F</dt><dd>Asin grenade</dd><dt>Q</dt><dd>Overdrive</dd><dt>R</dt><dd>Reload</dd><dt>ESC</dt><dd>Pause</dd></dl>
+  <div class="opts"><button id="snd">TUNOG: ON</button><button id="gfx">GRAPHICS: HIGH</button></div></div>
+<div id="pause" class="scr" hidden><h1>NAKA-PAUSE</h1><button id="res">ITULOY</button><button id="quit" class="alt">MAIN MENU</button></div>
+<div id="end" class="scr" hidden><h1 id="et"></h1><p id="es" class="lead"></p><dl id="ed"></dl><button id="again">ULITIN</button><button id="quit2" class="alt">MAIN MENU</button></div>
+<div id="load" class="scr"><h1>OVERDRIVE</h1><p>Naglo-load...</p></div>
+<div id="phone"><h1>Sa PC ito laruin</h1><p>Kailangan ng keyboard at mouse. Buksan ang link na ito sa laptop o desktop.</p></div>
+<script type="module" src="src/game.js" onerror="oops('game files did not load')"></script></body></html>
