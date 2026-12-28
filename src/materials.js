@@ -6,7 +6,7 @@ const GRAY={asph:'grayscale(1) brightness(1.5) contrast(1.35)',conc:'grayscale(1
 export const IM={}, gray={};
 let seed=77;export const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
 export async function loadTextures(tick=p=>p){
-  await Promise.all(Object.entries(SETS).map(async([k,d])=>{const [c,n,a]=await Promise.all(['color','normal','arm'].map(n=>tick(load(`textures/${d}/${n}.jpg`))));IM[k]={c,n,a};}));
+  await Promise.all(Object.entries(SETS).map(async([k,d])=>{const [c,n,a]=await Promise.all(['color','normal','arm'].map(n=>tick(load(`textures/${d}/${n}.webp`))));IM[k]={c,n,a};}));
   for(const k in IM){const q=document.createElement('canvas');q.width=q.height=1024;const g=q.getContext('2d');g.filter=GRAY[k];g.drawImage(IM[k].c,0,0,1024,1024);g.filter='none';
     if(k==='metal'){for(let i=0;i<420;i++){const x=R()*1024,y=R()*1024,a=R()*6.3,l=6+R()*R()*110;g.strokeStyle=R()>.35?`rgba(255,255,255,${.1+R()*.45})`:`rgba(0,0,0,${.2+R()*.5})`;g.lineWidth=.6+R()*1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
       for(let i=0;i<90;i++){g.fillStyle=R()>.4?`rgba(255,250,240,${.25+R()*.5})`:`rgba(112,52,20,${.35+R()*.5})`;g.beginPath();const x=R()*1024,y=R()*1024,z=2+R()*R()*15;for(let j=0;j<7;j++)g.lineTo(x+Math.cos(j*.9)*z*(.4+R()*.8),y+Math.sin(j*.9)*z*(.4+R()*.8));g.fill();}}

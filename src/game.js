@@ -4,7 +4,8 @@ import {BossFight,ARENA} from './bossfight.js';import {Post} from './post.js';im
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),{sin,cos,PI,abs,max,min,exp,atan2,hypot,random,sqrt}=Math,rr=(a,b)=>a+random()*(b-a),$=id=>document.getElementById(id),wrap=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,Q=new URLSearchParams(location.search),post=window.post;
 let ln=0;const tick=p=>p.then(v=>{const e=document.querySelector('#load p');ln++;if(e.textContent.startsWith('Naglo'))e.textContent=`Naglo-load... ${Math.round(ln/22*100)}%`;return v;});
 const first=Promise.all(['700','800','900'].map(w=>document.fonts.load(w+' 40px "Saira Condensed"','A₱')).concat(document.fonts.load('20px "Noto Sans Tagalog"','ᜀ'),document.fonts.load('700 20px "Chakra Petch"','A'),loadTextures(tick)));
-const gl=new GLTFLoader(),[ga,gs,gm,gb]=await Promise.all(['anino','aswang','manananggal','bernardo'].map(n=>tick(gl.loadAsync(`assets/${n}.glb`).catch(()=>new Promise(k=>setTimeout(k,900)).then(()=>gl.loadAsync(`assets/${n}.glb`))))));await first;
+const unzip=async n=>{const q=await fetch(`assets/${n}.glb.gz`);if(!q.ok)throw new Error('missing '+n);return gl.parseAsync(await new Response(q.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),'');};
+const gl=new GLTFLoader(),[ga,gs,gm,gb]=await Promise.all(['anino','aswang','manananggal','bernardo'].map(n=>tick(unzip(n).catch(()=>new Promise(k=>setTimeout(k,900)).then(()=>unzip(n))))));await first;
 // ---------- renderer and scene
 const cv=$('c'),r=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:Q.has('save')});r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.info.autoReset=false;r.localClippingEnabled=true;
 const sc=new THREE.Scene();sc.fog=new THREE.FogExp2('#0a1c24',.0165);const W=buildWorld(sc),cam=new THREE.PerspectiveCamera(62,16/9,.08,500),pp=new Post(r),fx=new FX(sc);
