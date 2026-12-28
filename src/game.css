@@ -26,3 +26,4 @@ body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;backg
 body.cine #banner{top:10.5vh}body.cine #banner b{font-size:60px}body.cine #banner.last{top:69vh}body.cine #banner.last b{font-size:84px;color:var(--am)}
 #nums b.g{color:#7dffa8;font-size:34px}#hh{position:absolute;left:0;top:50px;font:700 15px "Chakra Petch";letter-spacing:.12em;color:#7dffa8;opacity:0;transition:opacity .2s}#hp.heal #hh{opacity:1}#hp.heal .bar i{background:repeating-linear-gradient(90deg,#7dffa8 0 27px,transparent 27px 30px)}
 #wp{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}#wp i{font:700 17px "Chakra Petch";padding:5px 12px;background:rgba(5,14,19,.62);color:#a9c4cd;border-bottom:3px solid transparent}#wp i.on{background:rgba(9,70,84,.85);color:#fff;border-color:var(--cy)}#ammo.mel b{color:var(--am);font-size:54px}
+#hud{transition:opacity .5s}body.fly #hud{opacity:0}body.fly #skip{opacity:.85}
